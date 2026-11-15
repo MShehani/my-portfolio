@@ -1,30 +1,34 @@
 export const portfolioData = {
   personal: {
-    fullName: "D.M. Madhushika Shehani",
-    shortName: "Madhushika Shehani",
-    tagline: "Aspiring Data Analyst | Industrial IT Undergraduate",
-    university: "Uva Wellassa University of Sri Lanka",
+    fullName: "Madhushika Shehani",
+    shortName: "Shehani Madhushika",
+    githubUsername: "MShehani",
+    avatarUrl: "https://github.com/MShehani.png",
+    tagline: "Final-Year Industrial Information Technology Undergraduate | Aspiring Data Analyst",
+    subTagline: "Turning data into meaningful insights.",
+    university: "Uva Wellassa University, Sri Lanka",
     degree: "B.Sc. (Hons) in Industrial Information Technology",
     location: "Sri Lanka",
-    bio: "Passionate Industrial Information Technology undergraduate with a deep focus on Data Analytics and Business Intelligence. Experienced in designing intuitive React frontend components, extracting insights using SQL and Python, and developing interactive Power BI dashboards to transform raw data into high-impact strategic decisions.",
-    statusBadge: "Available for Internships & Opportunities",
-    email: "madhushika.shehani@example.com", // User can replace with real email
-    linkedin: "https://www.linkedin.com/in/madhushika-shehani", // User can replace with real link
-    github: "https://github.com/madhushika-shehani", // User can replace with real link
-    cvUrl: "#", // User can put their resume PDF path e.g. "/resume.pdf"
+    bio: "Final-Year Industrial Information Technology undergraduate at Uva Wellassa University with a passion for Data Analytics, Business Intelligence, and Data Visualization. Skilled in transforming complex datasets into actionable insights using SQL, Python, Excel, and Power BI, alongside hands-on full-stack system development experience.",
+    statusBadge: "Final-Year Undergraduate • Open for Internships & Opportunities",
+    email: "madhushika.shehani@gmail.com", // Shehani can customize or use direct email
+    linkedin: "https://www.linkedin.com/in/madhushika-shehani", 
+    github: "https://github.com/MShehani",
+    cvUrl: "#", // Can place resume.pdf in public folder
   },
 
   about: {
+    motto: "Turning data into meaningful insights.",
     story: [
-      "I am an undergraduate reading for a B.Sc. (Hons) in Industrial Information Technology at Uva Wellassa University of Sri Lanka. My academic journey combines core computing concepts with industrial applications, providing me with a unique dual perspective on technology and data-driven problem solving.",
-      "My passion lies at the intersection of data analysis and user-centric software solutions. From data wrangling with Python (Pandas) and relational querying with SQL to building interactive Power BI dashboards, I love discovering patterns that drive smart business choices.",
-      "Additionally, having built frontend components for User Portals using React, I appreciate how clean data visualization and seamless UI design empower stakeholders to understand complex analytics effortlessly."
+      "I am a final-year undergraduate pursuing a B.Sc. (Hons) in Industrial Information Technology at Uva Wellassa University, Sri Lanka. My degree bridges computing technologies with industrial processes, giving me a strong analytical foundation.",
+      "My core passion is Data Analytics, Business Intelligence, and Data Visualization. I actively work on data cleaning & analysis, exploratory data analysis (EDA), and building analytical solutions using Python (Pandas, NumPy, Seaborn), SQL, Microsoft Excel, and Power BI.",
+      "Additionally, having built systems like the Smart Eye Care Management System (Nethmini Opticals) and user portal frontend interfaces with React, I have practical software engineering experience that complements my data analytical skills."
     ],
     highlights: [
-      { label: "University", value: "Uva Wellassa University", desc: "Industrial Information Technology" },
-      { label: "Focus Areas", value: "Data & BI Analytics", desc: "EDA, Visualization, Modeling" },
-      { label: "Tech Stack", value: "SQL, Python, Power BI", desc: "Excel, React, Java & Git" },
-      { label: "Mindset", value: "Problem Solver", desc: "Detail-oriented & Continuous Learner" }
+      { label: "University", value: "Uva Wellassa University", desc: "Final-Year IIT Undergraduate" },
+      { label: "Specialization", value: "Data & BI Analytics", desc: "EDA, Cleaning & Visualization" },
+      { label: "Core Stack", value: "Power BI, SQL, Python", desc: "Excel, React, Java & Git" },
+      { label: "Motto", value: "Meaningful Insights", desc: "Turning raw data into smart decisions" }
     ]
   },
 
@@ -34,31 +38,31 @@ export const portfolioData = {
         id: "data-analytics",
         name: "Data Analytics & Business Intelligence",
         skills: [
-          { name: "Power BI", level: "Advanced", desc: "Interactive Dashboards, DAX, KPI Metrics, Power Query", highlight: true },
-          { name: "SQL", level: "Advanced", desc: "Complex Joins, Aggregations, Subqueries, Relational Schema", highlight: true },
-          { name: "Microsoft Excel", level: "Advanced", desc: "VLOOKUP/XLOOKUP, Pivot Tables, Statistical Modeling, Clean Formatting", highlight: true },
-          { name: "Python", level: "Intermediate", desc: "Pandas, NumPy, Matplotlib, Seaborn for Exploratory Data Analysis (EDA)", highlight: true },
-          { name: "Data Cleaning & Preprocessing", level: "Advanced", desc: "Handling missing values, outlier detection, normalization" }
+          { name: "Power BI", level: "Proficient", desc: "Interactive Dashboards, DAX measures, KPI Tracking & Visual Reports", highlight: true },
+          { name: "SQL", level: "Advanced", desc: "Relational Queries, Joins, Aggregations, Data Extraction & Modeling", highlight: true },
+          { name: "Python", level: "Proficient", desc: "Data Cleaning, Pandas, NumPy, Seaborn, Matplotlib, Exploratory Data Analysis", highlight: true },
+          { name: "Microsoft Excel", level: "Advanced", desc: "Data Modeling, VLOOKUP/XLOOKUP, Pivot Tables, Statistical Functions", highlight: true },
+          { name: "Data Cleaning & Preprocessing", level: "Advanced", desc: "Handling missing values, outlier detection, normalization & formatting", highlight: true }
         ]
       },
       {
         id: "programming-web",
         name: "Software & Web Development",
         skills: [
-          { name: "React", level: "Proficient", desc: "Functional Components, Hooks, State Management, User Portal Frontend", highlight: true },
-          { name: "Java", level: "Intermediate", desc: "Object-Oriented Programming (OOP), Data Structures & Algorithms", highlight: true },
-          { name: "JavaScript (ES6+)", level: "Proficient", desc: "Modern syntax, Asynchronous operations, DOM manipulation" },
-          { name: "HTML5 & CSS3", level: "Advanced", desc: "Semantic Markup, Responsive Design, Flexbox, CSS Grid" }
+          { name: "React", level: "Proficient", desc: "Component Architecture, State Management, Responsive UI for User Portals", highlight: true },
+          { name: "Python (Backend)", level: "Proficient", desc: "Backend API development, Data pipelines, Scripting", highlight: true },
+          { name: "Java", level: "Intermediate", desc: "Object-Oriented Programming (OOP), Data Structures & Logic", highlight: false },
+          { name: "HTML5 & CSS3", level: "Advanced", desc: "Modern Responsive UI, Flexbox, CSS Grid, Interactive Styling", highlight: false }
         ]
       },
       {
         id: "tools-workflow",
         name: "Tools, Platforms & Version Control",
         skills: [
-          { name: "Git & GitHub", level: "Proficient", desc: "Branching, Pull Requests, Version Control, Open Source Workflows", highlight: true },
-          { name: "Jupyter Notebook", level: "Proficient", desc: "Interactive data science research, documentation & visualization" },
-          { name: "VS Code", level: "Advanced", desc: "Primary development IDE for React, Python & Web projects" },
-          { name: "Database Systems", level: "Intermediate", desc: "MySQL, PostgreSQL relational database management" }
+          { name: "Git & GitHub", level: "Proficient", desc: "Repository management, commits, branching, open-source workflow (@MShehani)", highlight: true },
+          { name: "Jupyter Notebook", level: "Proficient", desc: "Data science workflows, statistical analysis & exploratory documentation", highlight: true },
+          { name: "Database Management", level: "Proficient", desc: "Relational Database Design, MySQL, Schema Architecture", highlight: false },
+          { name: "VS Code", level: "Advanced", desc: "Primary IDE for Frontend, Python & Data workflows", highlight: false }
         ]
       }
     ]
@@ -66,57 +70,57 @@ export const portfolioData = {
 
   projects: [
     {
-      id: "sales-kpi-powerbi",
-      title: "Interactive Sales & Customer Insights Dashboard",
+      id: "data-analyst-portfolio",
+      title: "Data Analyst Project Portfolio & Learning Journey",
       category: "Data Analytics",
-      description: "Designed a comprehensive Power BI business intelligence dashboard analyzing sales trends, customer segmentation, regional performance, and profit margins. Leveraged DAX measures to track year-over-year revenue growth and dynamic KPI cards.",
-      technologies: ["Power BI", "DAX", "Power Query", "Excel", "Data Modeling"],
-      githubUrl: "https://github.com",
+      description: "A comprehensive public repository documenting practical data analytics projects, exploratory data analysis (EDA), cleaning scripts, and business intelligence dashboards using Python, SQL, and Power BI.",
+      technologies: ["Python", "SQL", "Power BI", "Excel", "Data Cleaning", "EDA"],
+      githubUrl: "https://github.com/MShehani/Data-analyst-portfolio",
       demoUrl: "",
       featured: true,
-      stats: "Dynamic DAX • 5+ Key KPIs • Interactive Slicers"
+      stats: "Public Repository • Data Analytics • EDA & Cleaning"
     },
     {
-      id: "eda-python-analytics",
-      title: "Exploratory Data Analysis (EDA) on Industrial Datasets",
-      category: "Data Science & Python",
-      description: "Performed end-to-end data cleansing, statistical summary modeling, and visual correlation discovery on large industrial datasets. Identified key performance bottlenecks and data distribution anomalies using Pandas, Seaborn, and Matplotlib.",
-      technologies: ["Python", "Pandas", "NumPy", "Seaborn", "Jupyter Notebook"],
-      githubUrl: "https://github.com",
+      id: "nethmini-opticals-system",
+      title: "Smart Eye Care Management System (Nethmini Opticals)",
+      category: "Full-Stack Development",
+      description: "Engineered a specialized management system for optical healthcare services. Built with a responsive frontend and a robust Python backend to streamline patient records, appointments, inventory, and order tracking.",
+      technologies: ["Python", "Frontend CSS/JS", "Backend APIs", "Database Design"],
+      githubUrl: "https://github.com/MShehani",
       demoUrl: "",
       featured: true,
-      stats: "Data Cleaning • Outlier Detection • Visual Correlation"
+      stats: "Healthcare Management • Python Backend • User Portal"
     },
     {
-      id: "user-portal-react",
-      title: "User Portal Frontend & Management Dashboard",
-      category: "Web Development",
-      description: "Developed interactive, responsive frontend components for a modern User Portal in React. Included reusable UI cards, data tables with live search/filter, status indicators, and clean state management.",
-      technologies: ["React", "JavaScript (ES6+)", "CSS3 / Modern UI", "Component Architecture"],
-      githubUrl: "https://github.com",
+      id: "sales-kpi-powerbi",
+      title: "Interactive Business Sales & Customer Insights Dashboard",
+      category: "Business Intelligence",
+      description: "Designed a dynamic Power BI report analyzing sales trends, profit margins, and regional distributions with DAX measures, automated slicers, and executive KPI cards.",
+      technologies: ["Power BI", "DAX", "Power Query", "Excel Modeling"],
+      githubUrl: "https://github.com/MShehani/Data-analyst-portfolio",
       demoUrl: "",
       featured: true,
-      stats: "Reusable Components • Responsive • State Management"
+      stats: "Dynamic DAX • Executive KPIs • Interactive Slicers"
     },
     {
-      id: "sql-inventory-db",
-      title: "Relational Database Schema & Query Engine for Inventory",
-      category: "Database & SQL",
-      description: "Architected a normalized relational database schema (3NF) for an industrial inventory tracking system. Crafted optimized SQL queries, stored routines, indexes, and analytical joins for reporting on stock turnover and purchase patterns.",
-      technologies: ["SQL", "MySQL", "Relational Schema Design", "Query Optimization"],
-      githubUrl: "https://github.com",
+      id: "event-management-system",
+      title: "Automated Event Management System",
+      category: "Software Development",
+      description: "Developed an event scheduling and participant tracking system managing venue bookings, attendee registration, schedule coordination, and reporting.",
+      technologies: ["Python / Java", "SQL Database", "System Architecture"],
+      githubUrl: "https://github.com/MShehani",
       demoUrl: "",
       featured: false,
-      stats: "3NF Normalization • Complex Joins • Stored Procedures"
+      stats: "Registration Workflow • Database Schema • Event Tracking"
     }
   ],
 
   education: [
     {
       degree: "Bachelor of Science Honours in Industrial Information Technology (B.Sc. Hons)",
-      institution: "Uva Wellassa University of Sri Lanka",
-      period: "Undergraduate",
-      details: "Comprehensive degree program covering Industrial Information Systems, Business Intelligence & Data Mining, Database Management Systems, Software Engineering, Probability & Statistics, and Enterprise Application Development."
+      institution: "Uva Wellassa University, Sri Lanka",
+      period: "Final-Year Undergraduate",
+      details: "Specialized undergraduate program integrating Enterprise Information Systems, Business Intelligence, Data Mining, Database Management Systems, Applied Statistics, Software Engineering, and Modern Web Architectures."
     }
   ]
 };

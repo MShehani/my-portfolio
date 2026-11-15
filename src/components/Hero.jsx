@@ -66,25 +66,30 @@ export default function Hero() {
               fontSize: 'clamp(2.4rem, 4.5vw, 3.8rem)',
               fontWeight: 800,
               lineHeight: 1.15,
-              marginBottom: '1rem',
+              marginBottom: '0.75rem',
               letterSpacing: '-0.03em'
             }}>
               Hi, I'm <br />
               <span className="gradient-text">{personal.fullName}</span>
             </h1>
 
-            {/* Tagline */}
+            {/* Tagline & Subtagline */}
             <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.75rem',
-              flexWrap: 'wrap',
               fontSize: '1.15rem',
               fontWeight: 600,
               color: '#38bdf8',
+              marginBottom: '0.5rem'
+            }}>
+              {personal.tagline}
+            </div>
+
+            <div style={{
+              fontSize: '0.98rem',
+              fontStyle: 'italic',
+              color: '#94a3b8',
               marginBottom: '1.5rem'
             }}>
-              <span>{personal.tagline}</span>
+              "{personal.subTagline}"
             </div>
 
             {/* University & Location Badges */}
@@ -215,7 +220,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Interactive Tech & Analytics Preview Card */}
+          {/* Right Column: Profile Picture & Interactive Tech Highlights */}
           <div className="hero-card-col">
             <div className="glass-card" style={{ padding: '2rem', position: 'relative', overflow: 'hidden' }}>
               
@@ -231,47 +236,78 @@ export default function Hero() {
                 pointerEvents: 'none'
               }} />
 
-              {/* Header inside card */}
+              {/* Profile Avatar Header */}
               <div style={{
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'space-between',
+                gap: '1.25rem',
                 borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-                paddingBottom: '1.25rem',
+                paddingBottom: '1.5rem',
                 marginBottom: '1.5rem'
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                  <div style={{
-                    width: '12px',
-                    height: '12px',
+                <div style={{ position: 'relative' }}>
+                  <img
+                    src={personal.avatarUrl}
+                    alt={personal.fullName}
+                    style={{
+                      width: '76px',
+                      height: '76px',
+                      borderRadius: '50%',
+                      objectFit: 'cover',
+                      border: '2px solid var(--accent-cyan)',
+                      boxShadow: '0 0 20px rgba(6, 182, 212, 0.4)'
+                    }}
+                    onError={(e) => {
+                      // Fallback if network is offline
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  />
+                  <span style={{
+                    position: 'absolute',
+                    bottom: 2,
+                    right: 2,
+                    width: '14px',
+                    height: '14px',
                     borderRadius: '50%',
-                    background: '#ef4444'
-                  }} />
-                  <div style={{
-                    width: '12px',
-                    height: '12px',
-                    borderRadius: '50%',
-                    background: '#f59e0b'
-                  }} />
-                  <div style={{
-                    width: '12px',
-                    height: '12px',
-                    borderRadius: '50%',
-                    background: '#10b981'
+                    background: '#10b981',
+                    border: '2px solid var(--bg-primary)'
                   }} />
                 </div>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-subtle)', fontFamily: 'JetBrains Mono, monospace' }}>
-                  analyst_profile.json
-                </span>
+
+                <div>
+                  <div style={{ fontSize: '1.15rem', fontWeight: 700, color: '#fff' }}>
+                    {personal.fullName}
+                  </div>
+                  <a
+                    href={personal.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                      fontSize: '0.85rem',
+                      color: 'var(--accent-cyan)',
+                      textDecoration: 'none',
+                      fontFamily: 'JetBrains Mono, monospace'
+                    }}
+                  >
+                    <GithubIcon size={14} />
+                    <span>@{personal.githubUsername}</span>
+                  </a>
+                  <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+                    UWU • Final-Year IIT
+                  </div>
+                </div>
               </div>
 
               {/* Profile Feature Highlights */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 
                 {/* Metric 1: Data Analytics */}
                 <div style={{
                   background: 'rgba(255, 255, 255, 0.03)',
-                  padding: '1rem',
+                  padding: '0.9rem 1rem',
                   borderRadius: '12px',
                   border: '1px solid rgba(255, 255, 255, 0.05)',
                   display: 'flex',
@@ -279,34 +315,35 @@ export default function Hero() {
                   gap: '1rem'
                 }}>
                   <div style={{
-                    width: '44px',
-                    height: '44px',
+                    width: '42px',
+                    height: '42px',
                     borderRadius: '10px',
                     background: 'rgba(6, 182, 212, 0.15)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#06b6d4'
+                    color: '#06b6d4',
+                    flexShrink: 0
                   }}>
-                    <BarChart3 size={24} />
+                    <BarChart3 size={22} />
                   </div>
                   <div>
-                    <div style={{ fontSize: '0.82rem', color: 'var(--text-subtle)', textTransform: 'uppercase', fontWeight: 600 }}>
-                      Business Intelligence
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', textTransform: 'uppercase', fontWeight: 600 }}>
+                      Data Analytics & BI
                     </div>
-                    <div style={{ fontSize: '1rem', fontWeight: 700, color: '#fff' }}>
-                      Power BI & DAX Dashboards
+                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#fff' }}>
+                      Power BI, SQL, Python & Excel
                     </div>
-                    <div style={{ fontSize: '0.78rem', color: '#38bdf8' }}>
-                      KPI Tracking & Visual Insights
+                    <div style={{ fontSize: '0.76rem', color: '#38bdf8' }}>
+                      EDA, Data Cleaning & KPI Modeling
                     </div>
                   </div>
                 </div>
 
-                {/* Metric 2: SQL & Databases */}
+                {/* Metric 2: Smart Systems & Software */}
                 <div style={{
                   background: 'rgba(255, 255, 255, 0.03)',
-                  padding: '1rem',
+                  padding: '0.9rem 1rem',
                   borderRadius: '12px',
                   border: '1px solid rgba(255, 255, 255, 0.05)',
                   display: 'flex',
@@ -314,61 +351,27 @@ export default function Hero() {
                   gap: '1rem'
                 }}>
                   <div style={{
-                    width: '44px',
-                    height: '44px',
+                    width: '42px',
+                    height: '42px',
                     borderRadius: '10px',
                     background: 'rgba(16, 185, 129, 0.15)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#10b981'
+                    color: '#10b981',
+                    flexShrink: 0
                   }}>
-                    <Database size={24} />
+                    <Code2 size={22} />
                   </div>
                   <div>
-                    <div style={{ fontSize: '0.82rem', color: 'var(--text-subtle)', textTransform: 'uppercase', fontWeight: 600 }}>
-                      Data Querying
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', textTransform: 'uppercase', fontWeight: 600 }}>
+                      Systems Engineering
                     </div>
-                    <div style={{ fontSize: '1rem', fontWeight: 700, color: '#fff' }}>
-                      SQL & Relational Databases
+                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#fff' }}>
+                      Nethmini Opticals & User Portals
                     </div>
-                    <div style={{ fontSize: '0.78rem', color: '#34d399' }}>
-                      Extraction, Modeling & Schema
-                    </div>
-                  </div>
-                </div>
-
-                {/* Metric 3: React & Frontend */}
-                <div style={{
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  padding: '1rem',
-                  borderRadius: '12px',
-                  border: '1px solid rgba(255, 255, 255, 0.05)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '1rem'
-                }}>
-                  <div style={{
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '10px',
-                    background: 'rgba(99, 102, 241, 0.15)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#818cf8'
-                  }}>
-                    <Code2 size={24} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.82rem', color: 'var(--text-subtle)', textTransform: 'uppercase', fontWeight: 600 }}>
-                      Frontend Development
-                    </div>
-                    <div style={{ fontSize: '1rem', fontWeight: 700, color: '#fff' }}>
-                      React User Portal Components
-                    </div>
-                    <div style={{ fontSize: '0.78rem', color: '#a5b4fc' }}>
-                      Interactive UI & Data Displays
+                    <div style={{ fontSize: '0.76rem', color: '#34d399' }}>
+                      Python Backend & React Frontend
                     </div>
                   </div>
                 </div>
@@ -377,18 +380,17 @@ export default function Hero() {
 
               {/* Bottom Quick Snippet */}
               <div style={{
-                marginTop: '1.5rem',
-                paddingTop: '1.25rem',
+                marginTop: '1.25rem',
+                paddingTop: '1rem',
                 borderTop: '1px solid rgba(255, 255, 255, 0.08)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between'
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-muted)', fontSize: '0.82rem' }}>
-                  <Sparkles size={16} color="var(--accent-cyan)" />
-                  <span>Driven by Curiosity & Data</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
+                  <Sparkles size={15} color="var(--accent-cyan)" />
+                  <span>"Turning data into meaningful insights."</span>
                 </div>
-                <span className="tag tag-accent">UWU • IIT</span>
               </div>
 
             </div>
