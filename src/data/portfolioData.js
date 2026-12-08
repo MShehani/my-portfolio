@@ -12,7 +12,7 @@ export const portfolioData = {
     university: "Uva Wellassa University, Sri Lanka",
     degree: "B.Sc. (Hons) in Industrial Information Technology",
     location: "Sri Lanka",
-    email: "madhushikashehani824@gmail.com",
+    email: "madushikashehani824@gmail.com",
     linkedin: "https://www.linkedin.com/in/madhushika-shehani-b9531130b/",
     github: "https://github.com/MShehani",
     cvUrl: "#", // Place resume.pdf in public/ folder and update to "/resume.pdf"
