@@ -119,6 +119,15 @@ export const portfolioData = {
     }
   ],
 
-  // Ready to add your specific Academic Projects here!
-  academicProjects: []
+  academicProjects: [
+    {
+      id: "event-management-system",
+      title: "Event Management System",
+      image: "/projects/event-management.jpg",
+      tags: ["PHP", "MySQL", "JavaScript", "Bootstrap 5"],
+      description: "OOP web application for CST 226-2 featuring full CRUD operations, role-based admin & user dashboards, and MySQL database integration.",
+      githubUrl: "https://github.com/MShehani/event-management-system",
+      demoUrl: ""
+    }
+  ]
 };
