@@ -7,8 +7,8 @@ export const portfolioData = {
     brandSecond: "Portfolio",
     githubUsername: "MShehani",
     avatarUrl: "/profile.jpg",
-    tagline: "Aspiring Data Analyst | Industrial IT Undergraduate",
-    bio: "Final-Year Industrial IT undergraduate at Uva Wellassa University passionate about transforming raw data into actionable business insights using Python, SQL, Power BI, and Excel.",
+    tagline: "Aspiring Data Analyst | Industrial Information Technology Undergraduate",
+    bio: "Final-Year Industrial Information Technology undergraduate at Uva Wellassa University inspired by Data Analysis—turning raw data into meaningful insights using Python, SQL, Power BI, and Excel.",
     university: "Uva Wellassa University, Sri Lanka",
     degree: "B.Sc. (Hons) in Industrial Information Technology",
     location: "Sri Lanka",
@@ -21,11 +21,11 @@ export const portfolioData = {
 
   about: {
     summary:
-      "I am a Final-Year Industrial Information Technology undergraduate at Uva Wellassa University, Sri Lanka. I combine data analytics and software development skills to clean data, uncover patterns, and build interactive dashboards and systems.",
+      "I am a Final-Year B.Sc. (Hons) in Industrial Information Technology undergraduate at Uva Wellassa University, Sri Lanka. My primary inspiration lies in Data Analysis and Business Intelligence—transforming raw datasets into clear visual insights and data-driven decisions, complemented by my experience in academic software development.",
     cards: [
       {
         title: "Uva Wellassa University",
-        subtitle: "B.Sc. (Hons) in Industrial IT",
+        subtitle: "B.Sc. (Hons) in Industrial Information Technology",
         detail: "Final-Year Undergraduate"
       },
       {
