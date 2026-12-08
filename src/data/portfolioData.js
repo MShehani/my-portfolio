@@ -47,14 +47,8 @@ export const portfolioData = {
       items: [
         "Power BI",
         "SQL",
-        "MySQL",
         "Python",
-        "Excel",
-        "Pandas",
-        "NumPy",
-        "Seaborn",
-        "Data Cleaning",
-        "EDA"
+        "Excel"
       ]
     },
     {
@@ -62,11 +56,7 @@ export const portfolioData = {
       items: [
         "React",
         "JavaScript",
-        "HTML5",
-        "CSS3",
-        "PHP",
-        "Java",
-        "Git",
+        "HTML",
         "GitHub"
       ]
     }
