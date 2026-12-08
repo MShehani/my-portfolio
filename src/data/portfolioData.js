@@ -45,23 +45,29 @@ export const portfolioData = {
     {
       category: "Data Analytics & BI",
       items: [
-        "Power BI (DAX & Star Schema)",
-        "MySQL (CTEs & Window Functions)",
-        "Python (Pandas, NumPy, Seaborn)",
-        "Microsoft Excel (Pivot Tables, Power Query)",
-        "Data Cleaning & EDA",
-        "RFM & Cohort Analysis"
+        "Power BI",
+        "SQL",
+        "MySQL",
+        "Python",
+        "Excel",
+        "Pandas",
+        "NumPy",
+        "Seaborn",
+        "Data Cleaning",
+        "EDA"
       ]
     },
     {
-      category: "Academic & Software Dev",
+      category: "Software & Web Dev",
       items: [
         "React",
         "JavaScript",
-        "HTML5 & CSS3",
+        "HTML5",
+        "CSS3",
         "PHP",
         "Java",
-        "Git & GitHub"
+        "Git",
+        "GitHub"
       ]
     }
   ],
