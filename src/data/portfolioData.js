@@ -8,7 +8,7 @@ export const portfolioData = {
     githubUsername: "MShehani",
     avatarUrl: "/profile.jpg",
     tagline: "Aspiring Data Analyst | Industrial IT Undergraduate",
-    bio: "Final-Year Industrial IT undergraduate at Uva Wellassa University passionate about turning raw data into clear, actionable insights using SQL, Python, Excel, and Power BI.",
+    bio: "Final-Year Industrial IT undergraduate at Uva Wellassa University passionate about transforming raw data into actionable business insights using Python, SQL, Power BI, and Excel.",
     university: "Uva Wellassa University, Sri Lanka",
     degree: "B.Sc. (Hons) in Industrial Information Technology",
     location: "Sri Lanka",
@@ -21,7 +21,7 @@ export const portfolioData = {
 
   about: {
     summary:
-      "I am a Final-Year Industrial Information Technology undergraduate at Uva Wellassa University, Sri Lanka. I combine data analytics and software development skills to clean data, uncover patterns, and build clear dashboards and user-friendly web systems.",
+      "I am a Final-Year Industrial Information Technology undergraduate at Uva Wellassa University, Sri Lanka. I combine data analytics and software development skills to clean data, uncover patterns, and build interactive dashboards and systems.",
     cards: [
       {
         title: "Uva Wellassa University",
@@ -30,13 +30,13 @@ export const portfolioData = {
       },
       {
         title: "Data Analytics & BI",
-        subtitle: "Power BI • SQL • Python • Excel",
-        detail: "Cleaning, EDA & Dashboards"
+        subtitle: "Power BI • MySQL • Python • Excel",
+        detail: "EDA, RFM & Cohort Modeling"
       },
       {
         title: "Web & Systems Dev",
-        subtitle: "React • Python • Java",
-        detail: "User Portals & Management Systems"
+        subtitle: "React • PHP • Python • Java",
+        detail: "Academic & Web Applications"
       }
     ]
   },
@@ -44,71 +44,85 @@ export const portfolioData = {
   skills: [
     {
       category: "Data Analytics & BI",
-      items: ["Power BI", "SQL", "Python", "Microsoft Excel", "Pandas & NumPy", "Data Cleaning", "EDA", "DAX"]
+      items: [
+        "Power BI (DAX & Star Schema)",
+        "MySQL (CTEs & Window Functions)",
+        "Python (Pandas, NumPy, Seaborn)",
+        "Microsoft Excel (Pivot Tables, Power Query)",
+        "Data Cleaning & EDA",
+        "RFM & Cohort Analysis"
+      ]
     },
     {
       category: "Academic & Software Dev",
-      items: ["React", "JavaScript", "HTML5 & CSS3", "Java", "MySQL / PostgreSQL", "REST APIs", "Git & GitHub"]
+      items: [
+        "React",
+        "JavaScript",
+        "HTML5 & CSS3",
+        "PHP",
+        "Java",
+        "Git & GitHub"
+      ]
     }
   ],
 
   dataProjects: [
     {
-      id: "powerbi-sales-dashboard",
-      title: "Sales & Customer Insights Dashboard",
-      image: "/projects/powerbi-dashboard.jpg",
-      tags: ["Power BI", "DAX", "Power Query", "Excel"],
-      description: "Interactive BI dashboard tracking revenue KPIs, profit margins, and regional sales performance.",
-      githubUrl: "https://github.com/MShehani/Data-analyst-portfolio",
+      id: "global-ecommerce-capstone",
+      title: "Global E-Commerce Retail Analytics & RFM Segmentation",
+      image: "/projects/global-ecommerce.png",
+      tags: ["Python", "MySQL", "Power BI", "RFM Model"],
+      description: "Cleaned 541K+ rows ($8.89M revenue), built an RFM 5-segment model, MoM LAG() & Cohort SQL queries, and a 3-page Star Schema Power BI dashboard.",
+      githubUrl: "https://github.com/MShehani/Data-analyst-portfolio/tree/main/PowerBI/Global%20Ecommerce",
       demoUrl: ""
     },
     {
-      id: "python-eda-analysis",
-      title: "Exploratory Data Analysis (EDA)",
-      image: "/projects/python-eda.jpg",
-      tags: ["Python", "Pandas", "Seaborn", "Jupyter"],
-      description: "End-to-end data cleaning, outlier detection, and correlation visualizations on structured datasets.",
-      githubUrl: "https://github.com/MShehani/Data-analyst-portfolio",
+      id: "hr-analytics-powerbi",
+      title: "HR Analytics & Employee Attrition Dashboard",
+      image: "/projects/hr-analytics.png",
+      tags: ["Power BI", "DAX", "KPI Reporting"],
+      description: "Multi-page interactive Power BI dashboard tracking workforce demographics, attrition drivers, and department KPIs.",
+      githubUrl: "https://github.com/MShehani/Data-analyst-portfolio/tree/main/PowerBI/HR_Analytics_PowerBI_Dashboard",
       demoUrl: ""
     },
     {
-      id: "sql-data-cleaning",
-      title: "SQL Data Cleaning & Query Analysis",
+      id: "telecom-churn-eda",
+      title: "Telecom Customer Churn EDA & Executive Dashboard",
+      image: "/projects/telecom-churn.png",
+      tags: ["Python", "Pandas", "Seaborn", "EDA"],
+      description: "End-to-end exploratory data analysis identifying customer churn drivers across contract types, tenure, and monthly charges.",
+      githubUrl: "https://github.com/MShehani/Data-analyst-portfolio/tree/main/Python/Telecom_Churn_Python_EDA",
+      demoUrl: ""
+    },
+    {
+      id: "northwind-powerbi",
+      title: "Northwind Traders Sales & Logistics Dashboard",
+      image: "/projects/northwind-powerbi.png",
+      tags: ["Power BI", "DAX", "Logistics"],
+      description: "Interactive BI dashboard analyzing sales trends, shipping efficiency, and top-performing product categories.",
+      githubUrl: "https://github.com/MShehani/Data-analyst-portfolio/tree/main/PowerBI/Northwind_Traders_PowerBI_Dashboard",
+      demoUrl: ""
+    },
+    {
+      id: "northwind-sql-analysis",
+      title: "Northwind Traders SQL Business Analysis",
       image: "/projects/sql-analytics.jpg",
-      tags: ["SQL", "MySQL", "Excel", "Data Modeling"],
-      description: "Relational database normalization, data standardization, and analytical reporting queries.",
-      githubUrl: "https://github.com/MShehani/Data-analyst-portfolio",
+      tags: ["MySQL", "CTEs", "Subqueries", "Joins"],
+      description: "Business querying and performance reporting using Joins, Aggregations, Subqueries, and Common Table Expressions (CTEs).",
+      githubUrl: "https://github.com/MShehani/Data-analyst-portfolio/tree/main/SQL/Northwind_Traders_SQL_Analysis",
+      demoUrl: ""
+    },
+    {
+      id: "coffee-shop-excel",
+      title: "Coffee Shop Sales Dashboard",
+      image: "/projects/coffee-shop-excel.png",
+      tags: ["Microsoft Excel", "Pivot Tables", "Slicers"],
+      description: "Dynamic Excel dashboard with interactive Pivot Tables, slicers, and daily/hourly coffee shop sales trend analysis.",
+      githubUrl: "https://github.com/MShehani/Data-analyst-portfolio/tree/main/Excel/Coffee%20Shop%20Sales%20Dasboard",
       demoUrl: ""
     }
   ],
 
-  academicProjects: [
-    {
-      id: "nethmini-opticals",
-      title: "Nethmini Opticals",
-      image: "/projects/nethmini-opticals.jpg",
-      tags: ["React", "CSS", "Python", "Database"],
-      description: "Smart Eye Care Management System featuring appointment booking, patient records, and inventory tracking.",
-      githubUrl: "https://github.com/MShehani",
-      demoUrl: ""
-    },
-    {
-      id: "event-management-system",
-      title: "Event Management System",
-      image: "/projects/event-management.jpg",
-      tags: ["Python", "SQL", "HTML", "CSS"],
-      description: "Academic event scheduling platform for managing registrations, venues, and timelines.",
-      githubUrl: "https://github.com/MShehani",
-      demoUrl: ""
-    },
-    {
-      id: "user-portal-react",
-      title: "User Portal Frontend UI",
-      image: "/projects/user-portal.jpg",
-      tags: ["React", "JavaScript", "CSS3", "UI Design"],
-      description: "Responsive user portal components built with reusable cards, live filtering, and clean state management.",
-      githubUrl: "https://github.com/MShehani",
-      demoUrl: ""
-    }
-  ]
+  // Ready to add your specific Academic Projects here!
+  academicProjects: []
 };

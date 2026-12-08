@@ -93,15 +93,17 @@ function ProjectCard({ project }) {
             borderTop: '1px solid var(--border-subtle)',
           }}
         >
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="project-link"
-          >
-            <GithubIcon size={15} />
-            <span>View Code</span>
-          </a>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="project-link"
+            >
+              <GithubIcon size={15} />
+              <span>View on GitHub</span>
+            </a>
+          )}
 
           {project.demoUrl && (
             <a
@@ -210,11 +212,29 @@ export default function Projects() {
               <span className="tag">{academicProjects.length}</span>
             </div>
 
-            <div className="projects-grid">
-              {academicProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </div>
+            {academicProjects.length > 0 ? (
+              <div className="projects-grid">
+                {academicProjects.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
+              </div>
+            ) : (
+              <div
+                className="clean-card"
+                style={{
+                  padding: '2.5rem',
+                  textAlign: 'center',
+                  color: 'var(--text-muted)',
+                }}
+              >
+                <p style={{ fontSize: '0.95rem', marginBottom: '0.35rem', color: 'var(--text-main)', fontWeight: 600 }}>
+                  Academic Projects Ready to Add
+                </p>
+                <p style={{ fontSize: '0.88rem' }}>
+                  Your selected university &amp; software development projects will appear right here.
+                </p>
+              </div>
+            )}
           </div>
         )}
       </div>
