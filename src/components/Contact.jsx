@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, CheckCircle2 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, WhatsappIcon } from './Icons';
+import { LinkedinIcon, WhatsappIcon } from './Icons';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Contact() {
@@ -97,18 +97,6 @@ export default function Contact() {
                 <div style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', fontWeight: 600 }}>LinkedIn</div>
                 <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-main)' }}>
                   Madhushika Shehani
-                </div>
-              </div>
-            </a>
-
-            <a href={personal.github} target="_blank" rel="noreferrer" className="clean-card contact-link">
-              <div className="contact-icon">
-                <GithubIcon size={20} />
-              </div>
-              <div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', fontWeight: 600 }}>GitHub</div>
-                <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-main)' }}>
-                  @{personal.githubUsername}
                 </div>
               </div>
             </a>
