@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, Mail, FileDown, BarChart3, ChevronDown } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, WhatsappIcon } from './Icons';
+import { GithubIcon, LinkedinIcon } from './Icons';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Hero() {
@@ -125,19 +125,6 @@ export default function Hero() {
                 className="social-circle"
               >
                 <Mail size={18} />
-              </a>
-              <a
-                href={
-                  personal.whatsapp && !personal.whatsapp.includes('X')
-                    ? `https://wa.me/${personal.whatsapp}`
-                    : '#contact'
-                }
-                target={personal.whatsapp && !personal.whatsapp.includes('X') ? '_blank' : undefined}
-                rel="noreferrer"
-                aria-label="WhatsApp"
-                className="social-circle"
-              >
-                <WhatsappIcon size={18} />
               </a>
             </div>
           </div>

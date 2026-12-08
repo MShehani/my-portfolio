@@ -13,7 +13,6 @@ export const portfolioData = {
     degree: "B.Sc. (Hons) in Industrial Information Technology",
     location: "Sri Lanka",
     email: "madhushikashehani824@gmail.com",
-    whatsapp: "94715862793",
     linkedin: "https://www.linkedin.com/in/madhushika-shehani-b9531130b/",
     github: "https://github.com/MShehani",
     cvUrl: "#", // Place resume.pdf in public/ folder and update to "/resume.pdf"

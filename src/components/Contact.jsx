@@ -1,38 +1,55 @@
 import React, { useState } from 'react';
-import { Mail, CheckCircle2 } from 'lucide-react';
-import { LinkedinIcon, WhatsappIcon } from './Icons';
+import { Mail, Send, CheckCircle2, Loader2, MapPin } from 'lucide-react';
+import { LinkedinIcon } from './Icons';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Contact() {
   const { personal } = portfolioData;
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [deliveryMode, setDeliveryMode] = useState('direct');
 
-  const hasValidWhatsapp = personal.whatsapp && !personal.whatsapp.includes('X');
-  const cleanWhatsapp = personal.whatsapp ? personal.whatsapp.replace(/\D/g, '') : '';
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.message) return;
+    if (!formData.name || !formData.email || !formData.message) return;
 
-    if (!hasValidWhatsapp) {
-      alert("Please add your real WhatsApp number (e.g., 94771234567) in src/data/portfolioData.js!");
-      return;
+    setSending(true);
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${personal.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: `Portfolio Message from ${formData.name}`,
+          _captcha: 'false',
+        }),
+      });
+
+      const result = await response.json();
+      if (response.ok && (result.success === 'true' || result.success === true)) {
+        setDeliveryMode('direct');
+        setSubmitted(true);
+      } else {
+        throw new Error(result.message || 'Direct submission unavailable');
+      }
+    } catch {
+      const mailtoUrl = `mailto:${personal.email}?subject=${encodeURIComponent(
+        `Portfolio Contact from ${formData.name}`
+      )}&body=${encodeURIComponent(
+        `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+      )}`;
+      window.location.href = mailtoUrl;
+      setDeliveryMode('mailto');
+      setSubmitted(true);
+    } finally {
+      setSending(false);
     }
-
-    const text = [
-      `Hello Madhushika!`,
-      `Name: ${formData.name}`,
-      formData.email ? `Email: ${formData.email}` : null,
-      ``,
-      `Message: ${formData.message}`,
-    ]
-      .filter(Boolean)
-      .join('\n');
-
-    const whatsappUrl = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(text)}`;
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    setSubmitted(true);
   };
 
   return (
@@ -58,25 +75,8 @@ export default function Contact() {
           }}
           className="contact-grid"
         >
-          {/* Left: Clean Direct Links */}
+          {/* Left: Professional & Privacy-Safe Contact Cards */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <a
-              href={hasValidWhatsapp ? `https://wa.me/${cleanWhatsapp}` : '#contact'}
-              target={hasValidWhatsapp ? '_blank' : undefined}
-              rel="noreferrer"
-              className="clean-card contact-link"
-            >
-              <div className="contact-icon">
-                <WhatsappIcon size={20} />
-              </div>
-              <div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', fontWeight: 600 }}>WhatsApp</div>
-                <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-main)' }}>
-                  {hasValidWhatsapp ? `+${cleanWhatsapp}` : 'Chat on WhatsApp'}
-                </div>
-              </div>
-            </a>
-
             <a href={`mailto:${personal.email}`} className="clean-card contact-link">
               <div className="contact-icon">
                 <Mail size={20} />
@@ -100,18 +100,32 @@ export default function Contact() {
                 </div>
               </div>
             </a>
+
+            <div className="clean-card contact-link" style={{ cursor: 'default' }}>
+              <div className="contact-icon">
+                <MapPin size={20} />
+              </div>
+              <div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', fontWeight: 600 }}>Location</div>
+                <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-main)' }}>
+                  {personal.location}
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Right: Clean WhatsApp Message Form */}
+          {/* Right: Direct Email Message Form */}
           <div className="clean-card" style={{ padding: '2rem' }}>
             {submitted ? (
               <div style={{ textAlign: 'center', padding: '1.5rem 0' }}>
                 <CheckCircle2 size={38} color="var(--accent-light)" style={{ margin: '0 auto 0.75rem auto' }} />
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.4rem' }}>
-                  WhatsApp Opened!
+                  {deliveryMode === 'direct' ? 'Message Sent!' : 'Email App Opened!'}
                 </h3>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.25rem' }}>
-                  Your message has been prepared in WhatsApp. Just hit send to chat directly!
+                  {deliveryMode === 'direct'
+                    ? `Your message has been sent directly to ${personal.email}.`
+                    : 'Your email client has been opened to finish sending your message.'}
                 </p>
                 <button
                   onClick={() => {
@@ -132,13 +146,16 @@ export default function Contact() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="clean-input"
+                  disabled={sending}
                 />
                 <input
                   type="email"
-                  placeholder="Your Email (Optional)"
+                  required
+                  placeholder="Your Email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className="clean-input"
+                  disabled={sending}
                 />
                 <textarea
                   rows={4}
@@ -148,10 +165,16 @@ export default function Contact() {
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="clean-input"
                   style={{ resize: 'vertical' }}
+                  disabled={sending}
                 />
-                <button type="submit" className="btn btn-primary" style={{ alignSelf: 'flex-start' }}>
-                  <WhatsappIcon size={17} />
-                  <span>Send via WhatsApp</span>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  style={{ alignSelf: 'flex-start', opacity: sending ? 0.75 : 1 }}
+                  disabled={sending}
+                >
+                  {sending ? <Loader2 size={16} className="spin-icon" /> : <Send size={16} />}
+                  <span>{sending ? 'Sending...' : 'Send Message'}</span>
                 </button>
               </form>
             )}
@@ -164,7 +187,7 @@ export default function Contact() {
           display: flex;
           align-items: center;
           gap: 1rem;
-          padding: 1.05rem 1.3rem;
+          padding: 1.15rem 1.35rem;
           text-decoration: none;
         }
         .contact-icon {
@@ -192,6 +215,13 @@ export default function Contact() {
         }
         .clean-input:focus {
           border-color: var(--accent-light);
+        }
+        .spin-icon {
+          animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
         }
         @media (max-width: 800px) {
           .contact-grid {
