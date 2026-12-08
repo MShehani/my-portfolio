@@ -1,5 +1,5 @@
 import React from 'react';
-import { GraduationCap, BookOpen, Award, CheckCircle } from 'lucide-react';
+import { GraduationCap, BookOpen, CheckCircle } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Education() {

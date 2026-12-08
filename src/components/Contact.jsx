@@ -1,376 +1,212 @@
 import React, { useState } from 'react';
-import { 
-  Mail, 
-  Send, 
-  CheckCircle2, 
-  MessageSquare, 
-  MapPin, 
-  Clock 
-} from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { Mail, CheckCircle2 } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from './Icons';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Contact() {
   const { personal } = portfolioData;
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+
+  const hasValidWhatsapp = personal.whatsapp && !personal.whatsapp.includes('X');
+  const cleanWhatsapp = personal.whatsapp ? personal.whatsapp.replace(/\D/g, '') : '';
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      alert("Please fill in your name, email, and message.");
+    if (!formData.name || !formData.message) return;
+
+    if (!hasValidWhatsapp) {
+      alert("Please add your real WhatsApp number (e.g., 94771234567) in src/data/portfolioData.js!");
       return;
     }
 
-    const mailtoUrl = `mailto:${personal.email}?subject=${encodeURIComponent(formData.subject || 'Portfolio Inquiry from ' + formData.name)}&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    )}`;
-    
-    window.location.href = mailtoUrl;
+    const text = [
+      `Hello Madhushika!`,
+      `Name: ${formData.name}`,
+      formData.email ? `Email: ${formData.email}` : null,
+      ``,
+      `Message: ${formData.message}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const whatsappUrl = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(text)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
   };
 
   return (
-    <section id="contact" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.05)' }}>
+    <section id="contact">
       <div className="container">
-        
-        {/* Section Header */}
         <div className="section-header">
-          <div className="section-badge">
-            <MessageSquare size={15} />
-            <span>Get In Touch</span>
-          </div>
-          <h2 className="section-title">Let's Connect</h2>
+          <h2 className="section-title">
+            Get In <span className="accent-text">Touch</span>
+          </h2>
           <p className="section-subtitle">
-            Whether you have an internship opportunity, a project to collaborate on, or just want to chat about data analytics—my inbox is always open.
+            Open for Data Analyst internships, academic collaborations, and entry-level opportunities.
           </p>
         </div>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: '0.9fr 1.1fr',
-          gap: '3rem',
-          alignItems: 'start'
-        }} className="contact-grid">
-          
-          {/* Left Column: Direct Info & Social Cards */}
-          <div>
-            <div className="glass-card" style={{ padding: '2rem', marginBottom: '1.5rem' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#fff', marginBottom: '1rem' }}>
-                Contact Information
-              </h3>
-              
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                {/* Email Item */}
-                <a
-                  href={`mailto:${personal.email}`}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '1rem',
-                    textDecoration: 'none',
-                    color: 'inherit',
-                    padding: '0.75rem',
-                    borderRadius: '10px',
-                    background: 'rgba(255, 255, 255, 0.02)',
-                    transition: 'all 0.2s'
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.background = 'rgba(255, 255, 255, 0.02)')}
-                >
-                  <div style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '10px',
-                    background: 'rgba(6, 182, 212, 0.15)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#06b6d4'
-                  }}>
-                    <Mail size={20} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.8rem', color: 'var(--text-subtle)', textTransform: 'uppercase', fontWeight: 600 }}>
-                      Email Address
-                    </div>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#fff' }}>
-                      {personal.email}
-                    </div>
-                  </div>
-                </a>
-
-                {/* LinkedIn Item */}
-                <a
-                  href={personal.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '1rem',
-                    textDecoration: 'none',
-                    color: 'inherit',
-                    padding: '0.75rem',
-                    borderRadius: '10px',
-                    background: 'rgba(255, 255, 255, 0.02)',
-                    transition: 'all 0.2s'
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.background = 'rgba(255, 255, 255, 0.02)')}
-                >
-                  <div style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '10px',
-                    background: 'rgba(59, 130, 246, 0.15)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#38bdf8'
-                  }}>
-                    <LinkedinIcon size={20} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.8rem', color: 'var(--text-subtle)', textTransform: 'uppercase', fontWeight: 600 }}>
-                      LinkedIn Profile
-                    </div>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#38bdf8' }}>
-                      Connect on LinkedIn
-                    </div>
-                  </div>
-                </a>
-
-                {/* GitHub Item */}
-                <a
-                  href={personal.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '1rem',
-                    textDecoration: 'none',
-                    color: 'inherit',
-                    padding: '0.75rem',
-                    borderRadius: '10px',
-                    background: 'rgba(255, 255, 255, 0.02)',
-                    transition: 'all 0.2s'
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.background = 'rgba(255, 255, 255, 0.02)')}
-                >
-                  <div style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '10px',
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#fff'
-                  }}>
-                    <GithubIcon size={20} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.8rem', color: 'var(--text-subtle)', textTransform: 'uppercase', fontWeight: 600 }}>
-                      GitHub Profile
-                    </div>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#fff' }}>
-                      Explore Repositories
-                    </div>
-                  </div>
-                </a>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '0.85fr 1.15fr',
+            gap: '2rem',
+            maxWidth: '960px',
+            margin: '0 auto',
+            alignItems: 'start',
+          }}
+          className="contact-grid"
+        >
+          {/* Left: Clean Direct Links */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <a
+              href={hasValidWhatsapp ? `https://wa.me/${cleanWhatsapp}` : '#contact'}
+              target={hasValidWhatsapp ? '_blank' : undefined}
+              rel="noreferrer"
+              className="clean-card contact-link"
+            >
+              <div className="contact-icon">
+                <WhatsappIcon size={20} />
               </div>
-
-              {/* Status details */}
-              <div style={{
-                marginTop: '1.75rem',
-                paddingTop: '1.25rem',
-                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.75rem',
-                fontSize: '0.85rem',
-                color: 'var(--text-muted)'
-              }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <MapPin size={16} color="var(--accent-teal)" />
-                  <span>Based in {personal.location} (Open to remote / on-site roles)</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <Clock size={16} color="var(--accent-cyan)" />
-                  <span>Typically responds within 24 hours</span>
+              <div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', fontWeight: 600 }}>WhatsApp</div>
+                <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-main)' }}>
+                  {hasValidWhatsapp ? `+${cleanWhatsapp}` : 'Chat on WhatsApp'}
                 </div>
               </div>
-            </div>
+            </a>
+
+            <a href={`mailto:${personal.email}`} className="clean-card contact-link">
+              <div className="contact-icon">
+                <Mail size={20} />
+              </div>
+              <div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', fontWeight: 600 }}>Email</div>
+                <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-main)' }}>
+                  {personal.email}
+                </div>
+              </div>
+            </a>
+
+            <a href={personal.linkedin} target="_blank" rel="noreferrer" className="clean-card contact-link">
+              <div className="contact-icon">
+                <LinkedinIcon size={20} />
+              </div>
+              <div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', fontWeight: 600 }}>LinkedIn</div>
+                <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-main)' }}>
+                  Madhushika Shehani
+                </div>
+              </div>
+            </a>
+
+            <a href={personal.github} target="_blank" rel="noreferrer" className="clean-card contact-link">
+              <div className="contact-icon">
+                <GithubIcon size={20} />
+              </div>
+              <div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', fontWeight: 600 }}>GitHub</div>
+                <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-main)' }}>
+                  @{personal.githubUsername}
+                </div>
+              </div>
+            </a>
           </div>
 
-          {/* Right Column: Interactive Contact Form */}
-          <div className="glass-card" style={{ padding: '2.5rem' }}>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#fff', marginBottom: '0.5rem' }}>
-              Send a Direct Message
-            </h3>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.75rem' }}>
-              Fill out the form below to reach out directly to my inbox.
-            </p>
-
+          {/* Right: Clean WhatsApp Message Form */}
+          <div className="clean-card" style={{ padding: '2rem' }}>
             {submitted ? (
-              <div style={{
-                padding: '2rem',
-                borderRadius: '12px',
-                background: 'rgba(16, 185, 129, 0.1)',
-                border: '1px solid rgba(16, 185, 129, 0.3)',
-                textAlign: 'center'
-              }}>
-                <CheckCircle2 size={42} color="#10b981" style={{ margin: '0 auto 1rem auto' }} />
-                <h4 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#fff', marginBottom: '0.5rem' }}>
-                  Message Initiated!
-                </h4>
-                <p style={{ color: '#cbd5e1', fontSize: '0.92rem', marginBottom: '1.5rem' }}>
-                  Your email client has been opened with your message. Thank you for reaching out!
+              <div style={{ textAlign: 'center', padding: '1.5rem 0' }}>
+                <CheckCircle2 size={38} color="var(--accent-light)" style={{ margin: '0 auto 0.75rem auto' }} />
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.4rem' }}>
+                  WhatsApp Opened!
+                </h3>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.25rem' }}>
+                  Your message has been prepared in WhatsApp. Just hit send to chat directly!
                 </p>
                 <button
                   onClick={() => {
                     setSubmitted(false);
-                    setFormData({ name: '', email: '', subject: '', message: '' });
+                    setFormData({ name: '', email: '', message: '' });
                   }}
-                  className="btn btn-secondary"
-                  style={{ fontSize: '0.85rem' }}
+                  className="btn btn-outline"
                 >
-                  Send Another Message
+                  Send Another
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem' }} className="form-row">
-                  <div>
-                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
-                      Your Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. John Doe"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      style={{
-                        width: '100%',
-                        padding: '0.75rem 1rem',
-                        borderRadius: '8px',
-                        background: 'rgba(255, 255, 255, 0.04)',
-                        border: '1px solid rgba(255, 255, 255, 0.12)',
-                        color: '#fff',
-                        fontSize: '0.92rem',
-                        outline: 'none',
-                        transition: 'border-color 0.2s'
-                      }}
-                      onFocus={(e) => (e.target.style.borderColor = 'var(--accent-cyan)')}
-                      onBlur={(e) => (e.target.style.borderColor = 'rgba(255, 255, 255, 0.12)')}
-                    />
-                  </div>
-
-                  <div>
-                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
-                      Your Email *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="e.g. john@example.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      style={{
-                        width: '100%',
-                        padding: '0.75rem 1rem',
-                        borderRadius: '8px',
-                        background: 'rgba(255, 255, 255, 0.04)',
-                        border: '1px solid rgba(255, 255, 255, 0.12)',
-                        color: '#fff',
-                        fontSize: '0.92rem',
-                        outline: 'none',
-                        transition: 'border-color 0.2s'
-                      }}
-                      onFocus={(e) => (e.target.style.borderColor = 'var(--accent-cyan)')}
-                      onBlur={(e) => (e.target.style.borderColor = 'rgba(255, 255, 255, 0.12)')}
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
-                    Subject
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Internship Opportunity / Collaboration"
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '0.75rem 1rem',
-                      borderRadius: '8px',
-                      background: 'rgba(255, 255, 255, 0.04)',
-                      border: '1px solid rgba(255, 255, 255, 0.12)',
-                      color: '#fff',
-                      fontSize: '0.92rem',
-                      outline: 'none',
-                      transition: 'border-color 0.2s'
-                    }}
-                    onFocus={(e) => (e.target.style.borderColor = 'var(--accent-cyan)')}
-                    onBlur={(e) => (e.target.style.borderColor = 'rgba(255, 255, 255, 0.12)')}
-                  />
-                </div>
-
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
-                    Message *
-                  </label>
-                  <textarea
-                    rows={4}
-                    required
-                    placeholder="Hello Madhushika, I would like to discuss..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '0.75rem 1rem',
-                      borderRadius: '8px',
-                      background: 'rgba(255, 255, 255, 0.04)',
-                      border: '1px solid rgba(255, 255, 255, 0.12)',
-                      color: '#fff',
-                      fontSize: '0.92rem',
-                      outline: 'none',
-                      resize: 'vertical',
-                      fontFamily: 'inherit',
-                      transition: 'border-color 0.2s'
-                    }}
-                    onFocus={(e) => (e.target.style.borderColor = 'var(--accent-cyan)')}
-                    onBlur={(e) => (e.target.style.borderColor = 'rgba(255, 255, 255, 0.12)')}
-                  />
-                </div>
-
-                <button type="submit" className="btn btn-primary" style={{ padding: '0.85rem 1.75rem' }}>
-                  <Send size={18} />
-                  <span>Send Message</span>
+              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <input
+                  type="text"
+                  required
+                  placeholder="Your Name"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  className="clean-input"
+                />
+                <input
+                  type="email"
+                  placeholder="Your Email (Optional)"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="clean-input"
+                />
+                <textarea
+                  rows={4}
+                  required
+                  placeholder="Your Message"
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className="clean-input"
+                  style={{ resize: 'vertical' }}
+                />
+                <button type="submit" className="btn btn-primary" style={{ alignSelf: 'flex-start' }}>
+                  <WhatsappIcon size={17} />
+                  <span>Send via WhatsApp</span>
                 </button>
               </form>
             )}
           </div>
-
         </div>
-
       </div>
 
       <style>{`
-        @media (max-width: 900px) {
-          .contact-grid {
-            grid-template-columns: 1fr !important;
-            gap: 2rem !important;
-          }
+        .contact-link {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          padding: 1.05rem 1.3rem;
+          text-decoration: none;
         }
-        @media (max-width: 600px) {
-          .form-row {
+        .contact-icon {
+          width: 42px;
+          height: 42px;
+          border-radius: 10px;
+          background: var(--accent-soft);
+          color: var(--accent-light);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+        .clean-input {
+          width: 100%;
+          padding: 0.8rem 1rem;
+          border-radius: 10px;
+          background: var(--bg-input);
+          border: 1px solid var(--border-subtle);
+          color: var(--text-main);
+          font-size: 0.92rem;
+          font-family: inherit;
+          outline: none;
+          transition: border-color 0.2s ease;
+        }
+        .clean-input:focus {
+          border-color: var(--accent-light);
+        }
+        @media (max-width: 800px) {
+          .contact-grid {
             grid-template-columns: 1fr !important;
           }
         }

@@ -1,16 +1,6 @@
 import React from 'react';
-import { 
-  FileDown, 
-  Mail, 
-  ArrowRight, 
-  BarChart3, 
-  Database, 
-  Code2, 
-  Sparkles,
-  MapPin,
-  GraduationCap
-} from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { ArrowRight, Mail, FileDown, BarChart3, ChevronDown } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from './Icons';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Hero() {
@@ -20,394 +10,266 @@ export default function Hero() {
     if (personal.cvUrl && personal.cvUrl !== '#') {
       window.open(personal.cvUrl, '_blank');
     } else {
-      alert("Note: Place your resume PDF in the 'public/' folder as 'resume.pdf' and set cvUrl: '/resume.pdf' in src/data/portfolioData.js!");
+      alert("Tip: Place your CV as 'resume.pdf' inside the 'public/' folder and set cvUrl: '/resume.pdf' in src/data/portfolioData.js.");
     }
   };
 
   return (
-    <section id="hero" style={{ paddingTop: '8.5rem', paddingBottom: '5rem' }}>
-      <div className="container">
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: '1.2fr 0.8fr',
-          gap: '3.5rem',
-          alignItems: 'center',
-        }} className="hero-grid">
-          
-          {/* Left Column: Bio & Intro */}
+    <section
+      id="hero"
+      style={{
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        paddingTop: '6.5rem',
+        paddingBottom: '2.5rem',
+      }}
+    >
+      <div className="container" style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
+        <div
+          className="hero-grid"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1.15fr 0.85fr',
+            gap: '3.5rem',
+            alignItems: 'center',
+            width: '100%',
+          }}
+        >
+          {/* Left: Clean Introduction */}
           <div>
-            {/* Status Pill */}
-            <div style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.6rem',
-              padding: '0.4rem 1rem',
-              background: 'rgba(16, 185, 129, 0.1)',
-              border: '1px solid rgba(16, 185, 129, 0.3)',
-              borderRadius: '9999px',
-              fontSize: '0.85rem',
-              color: '#34d399',
-              fontWeight: 600,
-              marginBottom: '1.5rem',
-            }}>
-              <span style={{
-                width: '8px',
-                height: '8px',
-                borderRadius: '50%',
-                background: '#10b981',
-                boxShadow: '0 0 10px #10b981',
-                animation: 'pulse 2s infinite'
-              }} />
-              {personal.statusBadge}
-            </div>
-
-            {/* Main Heading */}
-            <h1 style={{
-              fontSize: 'clamp(2.4rem, 4.5vw, 3.8rem)',
-              fontWeight: 800,
-              lineHeight: 1.15,
-              marginBottom: '0.75rem',
-              letterSpacing: '-0.03em'
-            }}>
-              Hi, I'm <br />
-              <span className="gradient-text">{personal.fullName}</span>
+            <h1
+              style={{
+                fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+                fontWeight: 800,
+                lineHeight: 1.12,
+                letterSpacing: '-0.03em',
+                marginBottom: '1rem',
+                color: 'var(--text-main)',
+              }}
+            >
+              Hi, I&apos;m <span className="accent-text">{personal.firstName}</span>{' '}
+              {personal.lastName}
             </h1>
 
-            {/* Tagline & Subtagline */}
-            <div style={{
-              fontSize: '1.15rem',
-              fontWeight: 600,
-              color: '#38bdf8',
-              marginBottom: '0.5rem'
-            }}>
+            <p
+              style={{
+                fontSize: 'clamp(1.05rem, 1.8vw, 1.28rem)',
+                fontWeight: 600,
+                color: 'var(--text-main)',
+                opacity: 0.9,
+                marginBottom: '1.15rem',
+              }}
+            >
               {personal.tagline}
-            </div>
+            </p>
 
-            <div style={{
-              fontSize: '0.98rem',
-              fontStyle: 'italic',
-              color: '#94a3b8',
-              marginBottom: '1.5rem'
-            }}>
-              "{personal.subTagline}"
-            </div>
-
-            {/* University & Location Badges */}
-            <div style={{
-              display: 'flex',
-              gap: '1rem',
-              flexWrap: 'wrap',
-              marginBottom: '1.75rem',
-              fontSize: '0.88rem',
-              color: 'var(--text-muted)'
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <GraduationCap size={17} color="var(--accent-cyan)" />
-                <span>{personal.university}</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <MapPin size={16} color="var(--accent-teal)" />
-                <span>{personal.location}</span>
-              </div>
-            </div>
-
-            {/* Bio paragraph */}
-            <p style={{
-              fontSize: '1.05rem',
-              color: 'var(--text-muted)',
-              lineHeight: 1.7,
-              marginBottom: '2.25rem',
-              maxWidth: '580px'
-            }}>
+            <p
+              style={{
+                fontSize: '1rem',
+                color: 'var(--text-muted)',
+                lineHeight: 1.7,
+                maxWidth: '520px',
+                marginBottom: '2.25rem',
+              }}
+            >
               {personal.bio}
             </p>
 
-            {/* Call to Actions */}
-            <div style={{
-              display: 'flex',
-              gap: '1rem',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              marginBottom: '2.5rem'
-            }}>
-              <button onClick={handleDownloadCV} className="btn btn-primary">
-                <FileDown size={19} />
-                <span>Download Resume (CV)</span>
-              </button>
-              
-              <a href="#projects" className="btn btn-secondary">
-                <span>View Projects</span>
+            {/* Primary CTA Row */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', marginBottom: '2.25rem' }}>
+              <a href="#projects" className="btn btn-primary">
+                <span>View My Work</span>
                 <ArrowRight size={17} />
               </a>
 
               <a href="#contact" className="btn btn-outline">
-                <span>Contact Me</span>
+                <span>Get In Touch</span>
               </a>
+
+              <button
+                onClick={handleDownloadCV}
+                className="btn btn-outline"
+                style={{ padding: '0.78rem 1.25rem' }}
+                title="Download Resume (CV)"
+              >
+                <FileDown size={17} />
+                <span>Resume</span>
+              </button>
             </div>
 
-            {/* Social Links */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
-              <span style={{ fontSize: '0.85rem', color: 'var(--text-subtle)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                Connect with me:
-              </span>
-              
+            {/* Clean Circular Social Links */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
               <a
                 href={personal.github}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
-                style={{
-                  width: '40px',
-                  height: '40px',
-                  borderRadius: '10px',
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#fff',
-                  transition: 'all 0.25s'
-                }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--accent-cyan)'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)'; e.currentTarget.style.transform = 'translateY(0)'; }}
+                className="social-circle"
               >
-                <GithubIcon size={19} />
+                <GithubIcon size={18} />
               </a>
-
               <a
                 href={personal.linkedin}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                style={{
-                  width: '40px',
-                  height: '40px',
-                  borderRadius: '10px',
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#38bdf8',
-                  transition: 'all 0.25s'
-                }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#38bdf8'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)'; e.currentTarget.style.transform = 'translateY(0)'; }}
+                className="social-circle"
               >
-                <LinkedinIcon size={19} />
+                <LinkedinIcon size={18} />
               </a>
-
               <a
                 href={`mailto:${personal.email}`}
                 aria-label="Email"
-                style={{
-                  width: '40px',
-                  height: '40px',
-                  borderRadius: '10px',
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#34d399',
-                  transition: 'all 0.25s'
-                }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#34d399'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)'; e.currentTarget.style.transform = 'translateY(0)'; }}
+                className="social-circle"
               >
-                <Mail size={19} />
+                <Mail size={18} />
+              </a>
+              <a
+                href={
+                  personal.whatsapp && !personal.whatsapp.includes('X')
+                    ? `https://wa.me/${personal.whatsapp}`
+                    : '#contact'
+                }
+                target={personal.whatsapp && !personal.whatsapp.includes('X') ? '_blank' : undefined}
+                rel="noreferrer"
+                aria-label="WhatsApp"
+                className="social-circle"
+              >
+                <WhatsappIcon size={18} />
               </a>
             </div>
           </div>
 
-          {/* Right Column: Profile Picture & Interactive Tech Highlights */}
-          <div className="hero-card-col">
-            <div className="glass-card" style={{ padding: '2rem', position: 'relative', overflow: 'hidden' }}>
-              
-              {/* Background gradient orb */}
-              <div style={{
-                position: 'absolute',
-                top: '-50px',
-                right: '-50px',
-                width: '180px',
-                height: '180px',
-                background: 'radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, transparent 70%)',
-                filter: 'blur(30px)',
-                pointerEvents: 'none'
-              }} />
+          {/* Right: Clean Circular Portrait with Teal Radial Glow */}
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'relative' }}>
+            <div className="portrait-wrapper" style={{ position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+              {/* Ambient Glow */}
+              <div
+                style={{
+                  position: 'absolute',
+                  width: '380px',
+                  height: '380px',
+                  borderRadius: '50%',
+                  background: 'radial-gradient(circle, rgba(20, 184, 166, 0.28) 0%, rgba(6, 182, 212, 0.08) 48%, transparent 72%)',
+                  pointerEvents: 'none',
+                }}
+              />
 
-              {/* Profile Avatar Header */}
-              <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '1.25rem',
-                borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-                paddingBottom: '1.5rem',
-                marginBottom: '1.5rem'
-              }}>
-                <div style={{ position: 'relative' }}>
-                  <img
-                    src={personal.avatarUrl}
-                    alt={personal.fullName}
-                    style={{
-                      width: '76px',
-                      height: '76px',
-                      borderRadius: '50%',
-                      objectFit: 'cover',
-                      border: '2px solid var(--accent-cyan)',
-                      boxShadow: '0 0 20px rgba(6, 182, 212, 0.4)'
-                    }}
-                    onError={(e) => {
-                      // Fallback if network is offline
-                      e.currentTarget.style.display = 'none';
-                    }}
-                  />
-                  <span style={{
-                    position: 'absolute',
-                    bottom: 2,
-                    right: 2,
-                    width: '14px',
-                    height: '14px',
+              {/* Subtle Ring */}
+              <div
+                style={{
+                  position: 'relative',
+                  width: '300px',
+                  height: '300px',
+                  borderRadius: '50%',
+                  padding: '6px',
+                  background: 'linear-gradient(135deg, rgba(45, 212, 191, 0.7), rgba(6, 182, 212, 0.15))',
+                  boxShadow: '0 0 45px rgba(20, 184, 166, 0.22)',
+                }}
+                className="portrait-frame"
+              >
+                <img
+                  src={personal.avatarUrl}
+                  alt={personal.fullName}
+                  style={{
+                    width: '100%',
+                    height: '100%',
                     borderRadius: '50%',
-                    background: '#10b981',
-                    border: '2px solid var(--bg-primary)'
-                  }} />
-                </div>
-
-                <div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 700, color: '#fff' }}>
-                    {personal.fullName}
-                  </div>
-                  <a
-                    href={personal.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.35rem',
-                      fontSize: '0.85rem',
-                      color: 'var(--accent-cyan)',
-                      textDecoration: 'none',
-                      fontFamily: 'JetBrains Mono, monospace'
-                    }}
-                  >
-                    <GithubIcon size={14} />
-                    <span>@{personal.githubUsername}</span>
-                  </a>
-                  <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '0.2rem' }}>
-                    UWU • Final-Year IIT
-                  </div>
-                </div>
+                    objectFit: 'cover',
+                    display: 'block',
+                    backgroundColor: 'var(--bg-secondary)',
+                  }}
+                />
               </div>
 
-              {/* Profile Feature Highlights */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                
-                {/* Metric 1: Data Analytics */}
-                <div style={{
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  padding: '0.9rem 1rem',
+              {/* Minimal Floating Badge */}
+              <div
+                style={{
+                  position: 'absolute',
+                  bottom: '6px',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  width: '44px',
+                  height: '44px',
                   borderRadius: '12px',
-                  border: '1px solid rgba(255, 255, 255, 0.05)',
+                  background: 'var(--bg-card-solid)',
+                  border: '1px solid var(--border-hover)',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '1rem'
-                }}>
-                  <div style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '10px',
-                    background: 'rgba(6, 182, 212, 0.15)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#06b6d4',
-                    flexShrink: 0
-                  }}>
-                    <BarChart3 size={22} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', textTransform: 'uppercase', fontWeight: 600 }}>
-                      Data Analytics & BI
-                    </div>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#fff' }}>
-                      Power BI, SQL, Python & Excel
-                    </div>
-                    <div style={{ fontSize: '0.76rem', color: '#38bdf8' }}>
-                      EDA, Data Cleaning & KPI Modeling
-                    </div>
-                  </div>
-                </div>
-
-                {/* Metric 2: Smart Systems & Software */}
-                <div style={{
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  padding: '0.9rem 1rem',
-                  borderRadius: '12px',
-                  border: '1px solid rgba(255, 255, 255, 0.05)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '1rem'
-                }}>
-                  <div style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '10px',
-                    background: 'rgba(16, 185, 129, 0.15)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#10b981',
-                    flexShrink: 0
-                  }}>
-                    <Code2 size={22} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', textTransform: 'uppercase', fontWeight: 600 }}>
-                      Systems Engineering
-                    </div>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#fff' }}>
-                      Nethmini Opticals & User Portals
-                    </div>
-                    <div style={{ fontSize: '0.76rem', color: '#34d399' }}>
-                      Python Backend & React Frontend
-                    </div>
-                  </div>
-                </div>
-
+                  justifyContent: 'center',
+                  color: 'var(--accent-light)',
+                  boxShadow: '0 8px 20px rgba(0, 0, 0, 0.35)',
+                }}
+              >
+                <BarChart3 size={20} />
               </div>
-
-              {/* Bottom Quick Snippet */}
-              <div style={{
-                marginTop: '1.25rem',
-                paddingTop: '1rem',
-                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between'
-              }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
-                  <Sparkles size={15} color="var(--accent-cyan)" />
-                  <span>"Turning data into meaningful insights."</span>
-                </div>
-              </div>
-
             </div>
           </div>
-
         </div>
       </div>
 
+      {/* Scroll Hint */}
+      <div style={{ textAlign: 'center', marginTop: '2rem' }}>
+        <a
+          href="#about"
+          style={{
+            display: 'inline-flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '0.25rem',
+            color: 'var(--text-subtle)',
+            textDecoration: 'none',
+            fontSize: '0.82rem',
+            fontWeight: 500,
+          }}
+        >
+          <span>Scroll</span>
+          <ChevronDown size={16} style={{ animation: 'bounce 2s infinite' }} />
+        </a>
+      </div>
+
       <style>{`
-        @keyframes pulse {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50% { opacity: 0.4; transform: scale(0.95); }
+        .social-circle {
+          width: 42px;
+          height: 42px;
+          border-radius: 50%;
+          background: var(--bg-pill);
+          border: 1px solid var(--border-subtle);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--text-muted);
+          text-decoration: none;
+          transition: all 0.25s ease;
+        }
+        .social-circle:hover {
+          color: var(--accent-light);
+          border-color: var(--accent-light);
+          background: var(--accent-soft);
+          transform: translateY(-2px);
+        }
+        @keyframes bounce {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(5px); }
         }
         @media (max-width: 900px) {
           .hero-grid {
             grid-template-columns: 1fr !important;
-            gap: 2.5rem !important;
+            text-align: center;
+            gap: 3rem !important;
+          }
+          .hero-grid p {
+            margin-left: auto;
+            margin-right: auto;
+          }
+          .hero-grid > div:first-child > div {
+            justify-content: center;
+          }
+          .portrait-frame {
+            width: 240px !important;
+            height: 240px !important;
           }
         }
       `}</style>

@@ -1,242 +1,277 @@
 import React, { useState } from 'react';
-import { 
-  FolderGit2, 
-  ExternalLink, 
-  Layers, 
-  BarChart3, 
-  Database, 
-  Code2, 
-  ArrowUpRight 
-} from 'lucide-react';
+import { BarChart3, GraduationCap, ArrowUpRight } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { portfolioData } from '../data/portfolioData';
 
-export default function Projects() {
-  const { projects } = portfolioData;
-  const [filter, setFilter] = useState('All');
-
-  const categories = ['All', 'Data Analytics', 'Data Science & Python', 'Web Development', 'Database & SQL'];
-
-  const filteredProjects = filter === 'All' 
-    ? projects 
-    : projects.filter(p => p.category === filter);
-
-  const getCategoryIcon = (cat) => {
-    switch (cat) {
-      case 'Data Analytics': return <BarChart3 size={15} color="#06b6d4" />;
-      case 'Data Science & Python': return <Database size={15} color="#f59e0b" />;
-      case 'Web Development': return <Code2 size={15} color="#38bdf8" />;
-      case 'Database & SQL': return <Database size={15} color="#10b981" />;
-      default: return <Layers size={15} color="#a855f7" />;
-    }
-  };
-
+function ProjectCard({ project }) {
   return (
-    <section id="projects" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.05)' }}>
-      <div className="container">
-        
-        {/* Section Header */}
-        <div className="section-header">
-          <div className="section-badge">
-            <FolderGit2 size={15} />
-            <span>Portfolio Work</span>
-          </div>
-          <h2 className="section-title">Featured Projects</h2>
-          <p className="section-subtitle">
-            A curated showcase of Data Analytics dashboards, statistical investigations, and responsive web portals.
-          </p>
-        </div>
+    <article
+      className="clean-card project-card"
+      style={{
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
+      {/* Top Preview Image */}
+      <div
+        style={{
+          width: '100%',
+          aspectRatio: '16 / 10',
+          overflow: 'hidden',
+          borderBottom: '1px solid var(--border-subtle)',
+          backgroundColor: 'var(--bg-secondary)',
+        }}
+      >
+        <img
+          src={project.image}
+          alt={project.title}
+          className="project-thumb"
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            display: 'block',
+            transition: 'transform 0.4s ease',
+          }}
+        />
+      </div>
 
-        {/* Filter Pills */}
-        <div style={{
+      {/* Card Body */}
+      <div
+        style={{
+          padding: '1.35rem',
           display: 'flex',
-          justifyContent: 'center',
-          gap: '0.6rem',
-          flexWrap: 'wrap',
-          marginBottom: '3rem'
-        }}>
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setFilter(cat)}
-              style={{
-                padding: '0.5rem 1.1rem',
-                borderRadius: '9999px',
-                fontSize: '0.85rem',
-                fontWeight: 600,
-                cursor: 'pointer',
-                border: filter === cat ? '1px solid var(--accent-cyan)' : '1px solid rgba(255, 255, 255, 0.1)',
-                background: filter === cat ? 'rgba(6, 182, 212, 0.18)' : 'rgba(255, 255, 255, 0.03)',
-                color: filter === cat ? '#38bdf8' : 'var(--text-muted)',
-                transition: 'all 0.2s ease'
-              }}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+          flexDirection: 'column',
+          flex: 1,
+          justifyContent: 'space-between',
+          gap: '1rem',
+        }}
+      >
+        <div>
+          {/* Tech Pills */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.85rem' }}>
+            {project.tags.map((tag, i) => (
+              <span key={i} className="tag">
+                {tag}
+              </span>
+            ))}
+          </div>
 
-        {/* Projects Grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))',
-          gap: '2rem'
-        }} className="projects-grid">
-          {filteredProjects.map((project) => (
-            <div
-              key={project.id}
-              className="glass-card"
-              style={{
-                padding: '2rem',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                position: 'relative'
-              }}
-            >
-              <div>
-                {/* Category & Badge */}
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  marginBottom: '1rem'
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem', color: 'var(--accent-cyan)', fontWeight: 600 }}>
-                    {getCategoryIcon(project.category)}
-                    <span>{project.category}</span>
-                  </div>
+          {/* Title */}
+          <h4
+            style={{
+              fontSize: '1.12rem',
+              fontWeight: 700,
+              color: 'var(--text-main)',
+              marginBottom: '0.5rem',
+              lineHeight: 1.35,
+            }}
+          >
+            {project.title}
+          </h4>
 
-                  {project.featured && (
-                    <span className="tag tag-accent" style={{ fontSize: '0.72rem' }}>
-                      Featured
-                    </span>
-                  )}
-                </div>
-
-                {/* Project Title */}
-                <h3 style={{
-                  fontSize: '1.25rem',
-                  fontWeight: 700,
-                  color: '#fff',
-                  lineHeight: 1.4,
-                  marginBottom: '0.85rem'
-                }}>
-                  {project.title}
-                </h3>
-
-                {/* Description */}
-                <p style={{
-                  fontSize: '0.92rem',
-                  color: 'var(--text-muted)',
-                  lineHeight: 1.65,
-                  marginBottom: '1.25rem'
-                }}>
-                  {project.description}
-                </p>
-
-                {/* Key stats or highlight badge */}
-                {project.stats && (
-                  <div style={{
-                    padding: '0.45rem 0.75rem',
-                    background: 'rgba(255, 255, 255, 0.03)',
-                    border: '1px solid rgba(255, 255, 255, 0.06)',
-                    borderRadius: '8px',
-                    fontSize: '0.78rem',
-                    color: '#94a3b8',
-                    fontFamily: 'JetBrains Mono, monospace',
-                    marginBottom: '1.25rem'
-                  }}>
-                    {project.stats}
-                  </div>
-                )}
-
-                {/* Tech tags */}
-                <div style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: '0.45rem',
-                  marginBottom: '1.75rem'
-                }}>
-                  {project.technologies.map((t, idx) => (
-                    <span key={idx} className="tag">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.85rem',
-                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-                paddingTop: '1.25rem'
-              }}>
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-secondary"
-                  style={{
-                    flex: 1,
-                    padding: '0.6rem 1rem',
-                    fontSize: '0.85rem',
-                    justifyContent: 'center'
-                  }}
-                >
-                  <GithubIcon size={16} />
-                  <span>GitHub Repository</span>
-                </a>
-
-                {project.demoUrl ? (
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn-primary"
-                    style={{
-                      padding: '0.6rem 1rem',
-                      fontSize: '0.85rem'
-                    }}
-                  >
-                    <span>Live Demo</span>
-                    <ArrowUpRight size={15} />
-                  </a>
-                ) : null}
-              </div>
-
-            </div>
-          ))}
-        </div>
-
-        {/* GitHub profile banner */}
-        <div style={{
-          marginTop: '3.5rem',
-          textAlign: 'center'
-        }}>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginBottom: '1rem' }}>
-            Looking for more repositories, lab exercises, and data models?
+          {/* Concise Description */}
+          <p
+            style={{
+              fontSize: '0.88rem',
+              color: 'var(--text-muted)',
+              lineHeight: 1.6,
+            }}
+          >
+            {project.description}
           </p>
+        </div>
+
+        {/* Clean Action Links */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '1rem',
+            paddingTop: '0.75rem',
+            borderTop: '1px solid var(--border-subtle)',
+          }}
+        >
           <a
-            href={portfolioData.personal.github}
+            href={project.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="btn btn-outline"
+            className="project-link"
           >
-            <GithubIcon size={18} />
-            <span>Visit Full GitHub Profile</span>
-            <ExternalLink size={15} />
+            <GithubIcon size={15} />
+            <span>View Code</span>
           </a>
+
+          {project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="project-link"
+            >
+              <span>Live Demo</span>
+              <ArrowUpRight size={15} />
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export default function Projects() {
+  const { dataProjects, academicProjects } = portfolioData;
+  const [activeTab, setActiveTab] = useState('all');
+
+  const tabs = [
+    { id: 'all', label: 'All Projects' },
+    { id: 'data', label: 'Data Analysis' },
+    { id: 'academic', label: 'Academic Projects' },
+  ];
+
+  const showData = activeTab === 'all' || activeTab === 'data';
+  const showAcademic = activeTab === 'all' || activeTab === 'academic';
+
+  return (
+    <section id="projects">
+      <div className="container">
+        {/* Clean Centered Header */}
+        <div className="section-header" style={{ marginBottom: '2rem' }}>
+          <h2 className="section-title">
+            Featured <span className="accent-text">Projects</span>
+          </h2>
+          <p className="section-subtitle">
+            Explore my Data Analysis work and Academic Software Systems separately below.
+          </p>
         </div>
 
+        {/* Clean Filter Tabs */}
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'center',
+            gap: '0.65rem',
+            flexWrap: 'wrap',
+            marginBottom: '3rem',
+          }}
+        >
+          {tabs.map((tab) => {
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                style={{
+                  padding: '0.55rem 1.35rem',
+                  borderRadius: '9999px',
+                  fontSize: '0.88rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  border: isActive ? '1px solid var(--accent-light)' : '1px solid var(--border-subtle)',
+                  background: isActive ? 'var(--accent-soft)' : 'var(--bg-pill)',
+                  color: isActive ? 'var(--accent-light)' : 'var(--text-muted)',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 1. Data Analysis Projects Section */}
+        {showData && (
+          <div style={{ marginBottom: showAcademic ? '4rem' : '0' }}>
+            <div className="group-header">
+              <div className="group-icon">
+                <BarChart3 size={18} />
+              </div>
+              <h3 className="group-title">Data Analysis Projects</h3>
+              <span className="tag">{dataProjects.length}</span>
+            </div>
+
+            <div className="projects-grid">
+              {dataProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* 2. Academic Projects Section */}
+        {showAcademic && (
+          <div>
+            <div className="group-header">
+              <div className="group-icon">
+                <GraduationCap size={18} />
+              </div>
+              <h3 className="group-title">Academic Projects</h3>
+              <span className="tag">{academicProjects.length}</span>
+            </div>
+
+            <div className="projects-grid">
+              {academicProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       <style>{`
-        @media (max-width: 600px) {
+        .group-header {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          margin-bottom: 1.5rem;
+          padding-bottom: 0.75rem;
+          border-bottom: 1px solid var(--border-subtle);
+        }
+        .group-icon {
+          width: 34px;
+          height: 34px;
+          border-radius: 9px;
+          background: var(--accent-soft);
+          color: var(--accent-light);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .group-title {
+          font-size: 1.25rem;
+          font-weight: 700;
+          color: var(--text-main);
+        }
+        .projects-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.75rem;
+        }
+        .project-card:hover .project-thumb {
+          transform: scale(1.04);
+        }
+        .project-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: var(--text-muted);
+          text-decoration: none;
+          transition: color 0.2s ease;
+        }
+        .project-link:hover {
+          color: var(--accent-light);
+        }
+        @media (max-width: 992px) {
           .projects-grid {
-            grid-template-columns: 1fr !important;
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+        @media (max-width: 640px) {
+          .projects-grid {
+            grid-template-columns: 1fr;
           }
         }
       `}</style>
