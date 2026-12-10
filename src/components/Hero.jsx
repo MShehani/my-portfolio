@@ -165,6 +165,7 @@ export default function Hero() {
                     height: '100%',
                     borderRadius: '50%',
                     objectFit: 'cover',
+                    objectPosition: 'center top',
                     display: 'block',
                     backgroundColor: 'var(--bg-secondary)',
                   }}
