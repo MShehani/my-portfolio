@@ -6,14 +6,6 @@ import { portfolioData } from '../data/portfolioData';
 export default function Hero() {
   const { personal } = portfolioData;
 
-  const handleDownloadCV = () => {
-    if (personal.cvUrl && personal.cvUrl !== '#') {
-      window.open(personal.cvUrl, '_blank');
-    } else {
-      alert("Tip: Place your CV as 'resume.pdf' inside the 'public/' folder and set cvUrl: '/resume.pdf' in src/data/portfolioData.js.");
-    }
-  };
-
   return (
     <section
       id="hero"
@@ -88,15 +80,17 @@ export default function Hero() {
                 <span>Get In Touch</span>
               </a>
 
-              <button
-                onClick={handleDownloadCV}
+              <a
+                href={personal.cvUrl}
+                target="_blank"
+                rel="noreferrer"
                 className="btn btn-outline"
                 style={{ padding: '0.78rem 1.25rem' }}
-                title="Download Resume (CV)"
+                title="View & Download Resume (CV)"
               >
                 <FileDown size={17} />
                 <span>Resume</span>
-              </button>
+              </a>
             </div>
 
             {/* Clean Circular Social Links */}
