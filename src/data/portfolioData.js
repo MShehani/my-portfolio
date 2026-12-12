@@ -122,7 +122,7 @@ export const portfolioData = {
     {
       id: "smart-eye-care-system",
       title: "Smart Eye Care Management System (Nethmini Opticals)",
-      image: "/projects/nethmini-opticals.jpg",
+      image: "/projects/nethmini-opticals.jpg?v=2",
       tags: ["React", "Node.js", "PostgreSQL", "Prisma"],
       description: "Group academic project for an optical retail & clinic platform. Contributed to role-based authentication, dynamic product catalog filtering, and multi-step cart/checkout workflows.",
       githubUrl: "https://github.com/OshanNilushka/NETHMINIOPTICALS",
