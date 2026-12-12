@@ -15,7 +15,7 @@ export const portfolioData = {
     email: "madushikashehani824@gmail.com",
     linkedin: "https://www.linkedin.com/in/madhushika-shehani-b9531130b/",
     github: "https://github.com/MShehani",
-    cvUrl: "/Madhushika_Shehani_Resume.pdf",
+    cvUrl: "/Madhushika_Shehani_Resume.pdf?v=2",
   },
 
   about: {
