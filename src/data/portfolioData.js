@@ -125,7 +125,7 @@ export const portfolioData = {
       image: "/projects/nethmini-opticals.jpg?v=2",
       tags: ["React", "Node.js", "PostgreSQL", "Prisma"],
       description: "Group academic project for an optical retail & clinic platform. Contributed to role-based authentication, dynamic product catalog filtering, and multi-step cart/checkout workflows.",
-      githubUrl: "https://github.com/OshanNilushka/NETHMINIOPTICALS",
+      githubUrl: "https://github.com/MShehani/NETHMINIOPTICALS",
       demoUrl: "https://nethminiopticals.vercel.app"
     },
     {
